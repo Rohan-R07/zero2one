@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.brutal-shadow-sm {
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.brutal-shadow-md {
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.brutal-shadow-lg {
+  box-shadow: 10px 10px 0px #000000;
+}
+
+.brutal-shadow-gold {
+  box-shadow: 8px 8px 0px #D6A800;
+}
+
+.brutal-shadow-purple {
+  box-shadow: 8px 8px 0px #A855F7;
+}
+
+.brutal-btn:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px #000000;
+}
+
+.brutal-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px #000000;
+}
+
+.halftone-ink {
+  background-image: radial-gradient(#382052 2px, transparent 2px);
+  background-size: 16px 16px;
+}
+
+.diagonal-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #1D1030,
+    #1D1030 12px,
+    #10091D 12px,
+    #10091D 24px
+  );
+}
+
+@keyframes tickerTape {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: tickerTape 20s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none;
+  }
+}

@@ -1,0 +1,78 @@
+import React, { useState } from 'react';
+import { NAV_LINKS } from '../data/siteContent';
+import Button from './Button';
+
+export default function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const toggleMenu = () => setMobileOpen((prev) => !prev);
+  const closeMenu = () => setMobileOpen(false);
+
+  return (
+    <header className="sticky top-0 z-50 bg-deep-purple border-b-[3px] border-brutal-black">
+      <div className="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-lg h-20 flex items-center justify-between gap-gutter-md">
+        <a
+          href="#top"
+          onClick={closeMenu}
+          className="inline-flex items-center gap-gutter-sm bg-ink-black px-gutter-md py-gutter-xs border-[3px] border-brutal-black brutal-shadow-sm"
+        >
+          <span className="font-display text-title-lg uppercase text-electric-gold">ZERO2ONE</span>
+        </a>
+
+        <nav
+          className="hidden lg:flex items-center gap-gutter-xs bg-ink-black p-gutter-xs border-[3px] border-brutal-black"
+          aria-label="Primary"
+        >
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="font-mono text-mono-sm uppercase px-gutter-md py-gutter-xs text-off-white hover:bg-neon-purple hover:text-on-neon-purple transition-colors duration-snap"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-gutter-sm">
+          <Button href="#register" variant="primary" size="sm">
+            Register
+          </Button>
+          <button
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-2"
+            onClick={toggleMenu}
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 bg-ink-black text-off-white border-[3px] border-brutal-black brutal-shadow-sm"
+          >
+            <span className="material-symbols-outlined" aria-hidden="true">
+              {mobileOpen ? 'close' : 'menu'}
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {mobileOpen && (
+        <nav
+          id="mobile-nav-2"
+          aria-label="Mobile navigation"
+          className="lg:hidden bg-ink-black border-t-[3px] border-brutal-black px-gutter-md py-gutter-md"
+        >
+          <div className="flex flex-col gap-gutter-sm">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={closeMenu}
+                className="font-mono text-mono-md uppercase text-off-white py-gutter-xs hover:text-electric-gold transition-colors duration-snap"
+              >
+                {link.mobileLabel}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
+    </header>
+  );
+}
