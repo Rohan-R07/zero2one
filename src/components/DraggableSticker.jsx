@@ -44,7 +44,6 @@ export default function DraggableSticker({
     <span
       role="button"
       tabIndex={0}
-      data-cursor="grab"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}

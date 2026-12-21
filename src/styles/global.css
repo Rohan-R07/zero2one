@@ -390,21 +390,6 @@ body::after {
   animation: zineGlitch 320ms steps(2, end) 2;
 }
 
-/* Custom cursor hiding (only active on desktop fine-pointer devices) */
-.has-custom-cursor,
-.has-custom-cursor body,
-.has-custom-cursor a,
-.has-custom-cursor button,
-.has-custom-cursor [role='button'] {
-  cursor: none !important;
-}
-
-.has-custom-cursor input,
-.has-custom-cursor textarea,
-.has-custom-cursor select {
-  cursor: text !important;
-}
-
 /* Gentle bounce for hero scroll cue */
 @keyframes scrollCue {
   0%,

@@ -7,17 +7,15 @@ const STAMP_LIST = [
 ];
 
 /**
- * Floating bottom-left zine coupon stamp tracker + bottom-right SFX toggle.
- * Inspired by Hack Canada's scavenger hunt & TAMUhack's sound toggle.
+ * Floating bottom-left zine coupon stamp tracker.
+ * Inspired by Hack Canada's scavenger hunt.
  */
-export default function StampCollector({ collected, sfxEnabled, onToggleSfx, onOpenRegister }) {
+export default function StampCollector({ collected, onOpenRegister }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const count = collected.size;
   const allFound = count === STAMP_LIST.length;
 
   return (
-    <>
-      {/* Bottom-left Stamp Coupon Tracker */}
       <div className="fixed bottom-4 left-4 z-50 flex flex-col items-start gap-2">
         {drawerOpen && (
           <div className="bg-ink-black border-[3px] border-brutal-black brutal-shadow-gold p-gutter-md w-64 animate-modal-pop">
@@ -87,24 +85,5 @@ export default function StampCollector({ collected, sfxEnabled, onToggleSfx, onO
           </span>
         </button>
       </div>
-
-      {/* Bottom-right tactile SFX toggle */}
-      <button
-        type="button"
-        onClick={onToggleSfx}
-        aria-pressed={sfxEnabled}
-        title={sfxEnabled ? 'Mute sound effects' : 'Enable tactile sound effects'}
-        className={`fixed bottom-4 right-4 z-50 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase px-3 py-2 border-[3px] border-brutal-black brutal-shadow-sm brutal-btn ${
-          sfxEnabled
-            ? 'bg-neon-purple text-ink-black'
-            : 'bg-ink-black text-muted-lavender'
-        }`}
-      >
-        <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-          {sfxEnabled ? 'volume_up' : 'volume_off'}
-        </span>
-        <span>SFX {sfxEnabled ? 'ON' : 'OFF'}</span>
-      </button>
-    </>
   );
 }
